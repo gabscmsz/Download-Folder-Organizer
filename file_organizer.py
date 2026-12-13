@@ -19,7 +19,7 @@ folder_names = [
 
 types = {
     '.txt': 'Documents/Downloads/txt',
-    '.csv': 'Documents/Downloads',
+    '.csv': 'Documents/Downloads/csv',
     '.png': 'Pictures/Downloads',
     '.mp4': 'Videos/Downloads',
     '.mp3': 'Music/Downloads',
