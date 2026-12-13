@@ -1,40 +1,39 @@
 import os, shutil
 from pathlib import Path
 
-destiny_path = "C:/"
+destiny_path = f"{Path.home()}/"
 origin_path = f"{Path.home()}/Downloads/"
 
 file_name = os.listdir(origin_path)
 
 folder_names = [
-    'files_txt',
-    'files_csv',
-    'files_image',
-    'files_video',
-    'files_audio',
-    'files_exe',
-    'files_docx',
-    'files_pdf'
+    'Documents/Downloads/txt',
+    'Documents/Downloads/csv',
+    'Pictures/Downloads',
+    'Videos/Downloads',
+    'Music/Downloads',
+    'Apps/Downloads',
+    'Documents/Downloads/docx',
+    'Documents/Downloads/pdf'
 ]
 
 types = {
-    '.txt': 'files_txt',
-    '.csv': 'files_csv',
-    '.png': 'files_image',
-    '.mp4': 'files_video',
-    '.mp3': 'files_audio',
-    '.exe': 'files_exe',
-    '.docx': 'files_docx',
-    '.pdf': 'files_pdf'
+    '.txt': 'Documents/Downloads/txt',
+    '.csv': 'Documents/Downloads',
+    '.png': 'Pictures/Downloads',
+    '.mp4': 'Videos/Downloads',
+    '.mp3': 'Music/Downloads',
+    '.exe': 'Apps/Downloads',
+    '.docx': 'Documents/Downloads/docx',
+    '.pdf': 'Documents/Downloads/pdf'
 }
 
 
 no_destination = []
 count_moved = 0
 
-for i in range(0,len(types)):
+for i in range(0, len(types)):
     if not os.path.exists(f'{destiny_path}{folder_names[i]}'):
-        print(f'{destiny_path}{folder_names[i]}')
         os.makedirs(f'{destiny_path}{folder_names[i]}')
 
 for file in file_name:
