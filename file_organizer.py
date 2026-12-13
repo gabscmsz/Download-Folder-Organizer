@@ -6,21 +6,14 @@ origin_path = f"{Path.home()}/Downloads/"
 
 file_name = os.listdir(origin_path)
 
-folder_names = [
-    'Documents/Downloads/txt',
-    'Documents/Downloads/csv',
-    'Pictures/Downloads',
-    'Videos/Downloads',
-    'Music/Downloads',
-    'Apps/Downloads',
-    'Documents/Downloads/docx',
-    'Documents/Downloads/pdf'
-]
+
 
 types = {
     '.txt': 'Documents/Downloads/txt',
-    '.csv': 'Documents/Downloads',
+    '.csv': 'Documents/Downloads/csv',
     '.png': 'Pictures/Downloads',
+    '.jpg': 'Pictures/Downloads',
+    '.jpeg': 'Pictures/Downloads',
     '.mp4': 'Videos/Downloads',
     '.mp3': 'Music/Downloads',
     '.exe': 'Apps/Downloads',
@@ -28,11 +21,15 @@ types = {
     '.pdf': 'Documents/Downloads/pdf'
 }
 
-
+folder_names = []
 no_destination = []
 count_moved = 0
 
-for i in range(0, len(types)):
+
+folder_names = set(types.items())
+folder_names = list(folder_names)
+
+for i in range(0, len(folder_names)):
     if not os.path.exists(f'{destiny_path}{folder_names[i]}'):
         os.makedirs(f'{destiny_path}{folder_names[i]}')
 
