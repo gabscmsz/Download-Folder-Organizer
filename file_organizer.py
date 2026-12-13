@@ -1,7 +1,8 @@
 import os, shutil
+from pathlib import Path
 
 destiny_path = "C:/"
-origin_path = "C:/Users/gabbc/Downloads/"
+origin_path = f"{Path.home()}/Downloads/"
 
 file_name = os.listdir(origin_path)
 
@@ -11,7 +12,9 @@ folder_names = [
     'files_image',
     'files_video',
     'files_audio',
-    'files_exe'
+    'files_exe',
+    'files_docx',
+    'files_pdf'
 ]
 
 types = {
@@ -20,14 +23,16 @@ types = {
     '.png': 'files_image',
     '.mp4': 'files_video',
     '.mp3': 'files_audio',
-    '.exe': 'files_exe'
+    '.exe': 'files_exe',
+    '.docx': 'files_docx',
+    '.pdf': 'files_pdf'
 }
 
 
 no_destination = []
 count_moved = 0
 
-for i in range(0,6):
+for i in range(0,len(types)):
     if not os.path.exists(f'{destiny_path}{folder_names[i]}'):
         print(f'{destiny_path}{folder_names[i]}')
         os.makedirs(f'{destiny_path}{folder_names[i]}')
