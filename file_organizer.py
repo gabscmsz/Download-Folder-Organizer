@@ -1,7 +1,8 @@
 import os, shutil
+from pathlib import Path
 
 destiny_path = "C:/"
-origin_path = "C:/Users/gabbc/Downloads/"
+origin_path = f"{Path.home()}/Downloads/"
 
 file_name = os.listdir(origin_path)
 
